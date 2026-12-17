@@ -1,5 +1,4 @@
 import os
-import sys
 from math import gcd, isqrt
 
 TRIAL_LIMIT = 10000
