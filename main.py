@@ -1,5 +1,5 @@
 import os
-from math import gcd, isqrt
+from math import gcd, isqrt, prod
 
 TRIAL_LIMIT = 10000
 
@@ -14,6 +14,8 @@ def small_primes(limit):
 
 
 PRIMES = small_primes(TRIAL_LIMIT)
+BLOCK = 200
+BLOCKS = [(prod(PRIMES[i:i + BLOCK]), PRIMES[i:i + BLOCK]) for i in range(0, len(PRIMES), BLOCK)]
 MR_BASES = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)
 
 
@@ -80,17 +82,19 @@ def brent(n):
 
 
 def factor(n, out):
-    for p in PRIMES:
-        if p * p > n:
-            out.append(n)
-            return
-        if n % p == 0:
-            while n % p == 0:
-                out.append(p)
-                n //= p
-            if n == 1:
+    for product, primes in BLOCKS:
+        if gcd(n, product) == 1:
+            continue
+        for p in primes:
+            if p * p > n:
+                out.append(n)
                 return
-            break
+            if n % p == 0:
+                while n % p == 0:
+                    out.append(p)
+                    n //= p
+                if n == 1:
+                    return
     if is_prime(n):
         out.append(n)
         return
